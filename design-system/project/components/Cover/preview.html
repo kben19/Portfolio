@@ -1,0 +1,29 @@
+<!-- @dsCard height=320 -->
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><style>
+body{margin:0;background:var(--page)}
+.cover{position:relative;width:960px;height:320px;overflow:hidden}
+.cover svg{position:absolute;inset:0}
+.navy{fill:var(--navy-about)}.mint{fill:var(--emerald-100)}.sky{fill:var(--sky-100)}.accent{fill:var(--accent)}
+.words{position:absolute;left:24px;bottom:24px;width:440px}
+.words p{margin:0}
+.name{font-family:var(--font-sans);font-weight:600;font-size:84px;line-height:.95;letter-spacing:-.025em;color:var(--ink)}
+.tag{font-family:var(--font-sans);font-size:14px;line-height:20px;margin-top:16px!important;color:var(--gray-600)}
+</style></head>
+<body>
+<div class="cover">
+<!-- Blocks: navy-about 480x160 across the top, emerald-100 and sky-100 240x160 below, accent for the stop.
+     Arrangement: the home page in order, a dark band and then the two Work panels, flush and square-cornered as on the site.
+     Pattern: one oversized glyph, the full stop that ends "Work." and "Lumin Novel.", sitting across the seam as the billboard headings do.
+     Scales: 240 and 160 are multiples of space-10; the stop is 80 square (section-y-sm). -->
+<svg width="960" height="320" viewBox="0 0 960 320" aria-hidden="true">
+<rect class="navy" x="480" y="0" width="480" height="160"/>
+<rect class="mint" x="480" y="160" width="240" height="160"/>
+<rect class="sky" x="720" y="160" width="240" height="160"/>
+<rect class="accent" x="840" y="80" width="80" height="80"/>
+</svg>
+<div class="words"><p class="name">Kelvin<br>Benzali</p><p class="tag">One typeface, one accent, and blocks of flat colour.</p></div>
+</div>
+</body>
+</html>

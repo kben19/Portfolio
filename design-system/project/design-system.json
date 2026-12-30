@@ -1,0 +1,214 @@
+{
+ "v": 3,
+ "layout": "files",
+ "createdOnFiles": {
+  "v": 1,
+  "at": "2026-12-30T10:26:59Z"
+ },
+ "title": "Kelvin Benzali Portfolio",
+ "namespace": "KBPortfolio",
+ "libraries": [
+  {
+   "name": "react",
+   "version": "18"
+  },
+  {
+   "name": "react-dom",
+   "version": "18"
+  }
+ ],
+ "sections": {},
+ "groups": [
+  "Brand",
+  "Photos",
+  "Employers",
+  "Projects",
+  "LuminNovel"
+ ],
+ "assetGroups": {
+  "Brand": {
+   "name": "Brand",
+   "tile": "m",
+   "order": [
+    "kb-monogram.svg",
+    "kb-monogram-512.png"
+   ],
+   "files": {
+    "kb-monogram.svg": {
+     "name": "kb-monogram.svg",
+     "blob": "6ff204cbb985754177e710a4b1c892e6",
+     "size": 1248,
+     "type": "image/svg+xml"
+    },
+    "kb-monogram-512.png": {
+     "name": "kb-monogram-512.png",
+     "blob": "edbf80b77859ef51657af09ded7f6b4b",
+     "size": 25639,
+     "type": "image/png"
+    }
+   }
+  },
+  "Photos": {
+   "name": "Photos",
+   "tile": "l",
+   "order": [
+    "hero-desk.jpeg",
+    "contact-portrait.jpeg"
+   ],
+   "files": {
+    "hero-desk.jpeg": {
+     "name": "hero-desk.jpeg",
+     "blob": "032123c194750a7b9ff1b2d72231d446",
+     "size": 258955,
+     "type": "image/jpeg"
+    },
+    "contact-portrait.jpeg": {
+     "name": "contact-portrait.jpeg",
+     "blob": "e97cc4094c824f2a0b947ed178f93857",
+     "size": 105403,
+     "type": "image/jpeg"
+    }
+   }
+  },
+  "Employers": {
+   "name": "Employers",
+   "tile": "m",
+   "order": [
+    "tokopedia-logo.png",
+    "tokopedia-mascot.png",
+    "bytedance-logo.png"
+   ],
+   "files": {
+    "tokopedia-logo.png": {
+     "name": "tokopedia-logo.png",
+     "blob": "7ec570c056d3e42bcf429d789c6cd201",
+     "size": 46736,
+     "type": "image/png"
+    },
+    "tokopedia-mascot.png": {
+     "name": "tokopedia-mascot.png",
+     "blob": "783953de6801089c5c6f3ec44324b3f4",
+     "size": 44126,
+     "type": "image/png"
+    },
+    "bytedance-logo.png": {
+     "name": "bytedance-logo.png",
+     "blob": "be0087968360aaff0f2744a3819f8b04",
+     "size": 61661,
+     "type": "image/png"
+    }
+   }
+  },
+  "Projects": {
+   "name": "Projects",
+   "tile": "l",
+   "order": [
+    "audit-trail.png",
+    "cloud-migration.png",
+    "enterprise-sandbox.png",
+    "tokopedia-flight.png",
+    "mitra-page.jpeg"
+   ],
+   "files": {
+    "audit-trail.png": {
+     "name": "audit-trail.png",
+     "blob": "2672c1e2941e99f6764f94323046db5f",
+     "size": 909983,
+     "type": "image/png"
+    },
+    "cloud-migration.png": {
+     "name": "cloud-migration.png",
+     "blob": "941ef5817d66b9d0381c218988e8751b",
+     "size": 473159,
+     "type": "image/png"
+    },
+    "enterprise-sandbox.png": {
+     "name": "enterprise-sandbox.png",
+     "blob": "c86db01caa7d344bb33da115b9b0feb8",
+     "size": 1599632,
+     "type": "image/png"
+    },
+    "tokopedia-flight.png": {
+     "name": "tokopedia-flight.png",
+     "blob": "c290562d10174cddb3095b0de9804350",
+     "size": 158482,
+     "type": "image/png"
+    },
+    "mitra-page.jpeg": {
+     "name": "mitra-page.jpeg",
+     "blob": "e1450843b9ac4b4379276ac452b6c8fa",
+     "size": 166085,
+     "type": "image/jpeg"
+    }
+   }
+  },
+  "LuminNovel": {
+   "name": "LuminNovel",
+   "tile": "m",
+   "order": [
+    "lumin-novel-logo.png",
+    "cover-sana.png",
+    "cover-5cm.png",
+    "cover-browsing.png",
+    "cover-7thloop3.png",
+    "cover-7thloop6.png",
+    "cover-eightysix.webp"
+   ],
+   "files": {
+    "lumin-novel-logo.png": {
+     "name": "lumin-novel-logo.png",
+     "blob": "102498fd3ea7022e06485e50f8cc77d3",
+     "size": 637420,
+     "type": "image/png"
+    },
+    "cover-sana.png": {
+     "name": "cover-sana.png",
+     "blob": "71e8361de9b6e3efe4e85967dc7d70e7",
+     "size": 361234,
+     "type": "image/png"
+    },
+    "cover-5cm.png": {
+     "name": "cover-5cm.png",
+     "blob": "5bce98399cf579de5b0482314e5035ab",
+     "size": 329376,
+     "type": "image/png"
+    },
+    "cover-browsing.png": {
+     "name": "cover-browsing.png",
+     "blob": "012fcd76a88871c8fc34b6e6cafa722d",
+     "size": 461728,
+     "type": "image/png"
+    },
+    "cover-7thloop3.png": {
+     "name": "cover-7thloop3.png",
+     "blob": "8909b2e07e1076b04080518d56308317",
+     "size": 447301,
+     "type": "image/png"
+    },
+    "cover-7thloop6.png": {
+     "name": "cover-7thloop6.png",
+     "blob": "4e2c18ff372dcf8c8079ca7f255c6d33",
+     "size": 431753,
+     "type": "image/png"
+    },
+    "cover-eightysix.webp": {
+     "name": "cover-eightysix.webp",
+     "blob": "6326ac26cf8f6e193f55266d284a66cb",
+     "size": 34360,
+     "type": "image/webp"
+    }
+   }
+  }
+ },
+ "blobs": {},
+ "docs": {
+  "readme": "project/README.md",
+  "sections": []
+ },
+ "lastChange": {
+  "by": "Kelvin Benzali",
+  "at": "2026-12-30T10:26:59Z",
+  "via": "GitHub · kben19/Portfolio@636ff71",
+  "note": "Built from the code that runs the live site"
+ }
+}

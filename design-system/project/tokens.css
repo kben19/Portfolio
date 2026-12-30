@@ -1,0 +1,98 @@
+/* Kelvin Benzali Portfolio — generated from tokens.json */
+@font-face { font-family: "Plus Jakarta Sans"; src: url("fonts/PlusJakartaSans-latin.woff2") format("woff2"); font-weight: 400 700; font-style: normal; font-display: swap; }
+:root, [data-theme="light"] {
+  --page: var(--white);
+  --page-project: #f3f3f3;
+  --ink: var(--gray-900);
+  --accent: var(--emerald-500);
+  --accent-text: var(--emerald-700);
+  --accent-hover: var(--emerald-400);
+  --white: #ffffff;
+  --black: #000000;
+  --gray-50: #f9fafb;
+  --gray-200: #e5e7eb;
+  --gray-400: #9ca3af;
+  --gray-500: #6b7280;
+  --gray-600: #4b5563;
+  --gray-700: #374151;
+  --gray-900: #111827;
+  --slate-50: #f8fafc;
+  --slate-100: #f1f5f9;
+  --slate-300: #cbd5e1;
+  --slate-400: #94a3b8;
+  --slate-500: #64748b;
+  --slate-700: #334155;
+  --slate-800: #1e293b;
+  --slate-900: #0f172a;
+  --emerald-100: #d1fae5;
+  --emerald-400: #34d399;
+  --emerald-500: #10b981;
+  --emerald-600: #059669;
+  --emerald-700: #047857;
+  --sky-100: #e0f2fe;
+  --sky-500: #0ea5e9;
+  --rose-400: #fb7185;
+  --navy-about: #0f1b2a;
+  --navy-panel: #16263f;
+  --navy-panel-soft: #1c2f4d;
+  --navy-line: rgba(255, 255, 255, 0.08);
+  --navy-tooltip: rgba(6, 12, 22, 0.96);
+  --on-navy: rgba(255, 255, 255, 0.9);
+  --on-navy-muted: rgba(255, 255, 255, 0.6);
+  --on-navy-faint: rgba(255, 255, 255, 0.45);
+  --paper: #faf7f2;
+  --paper-bar: #f4f0e8;
+  --paper-line: #e0d9cf;
+  --paper-dot: #d6cdbd;
+  --paper-ink: #18181b;
+  --paper-body: #44403c;
+  --paper-chip: #57534e;
+  --paper-muted: #71717a;
+  --shadow-frame: 0 24px 60px rgba(28, 25, 23, 0.22);
+  --shadow-tooltip: 0 10px 30px rgba(0, 0, 0, 0.4);
+  --shadow-live: 0 0 0 3px rgba(16, 185, 129, 0.2);
+  --shadow-button-hover: 0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px -1px rgba(0, 0, 0, 0.1);
+}
+:root {
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-12: 48px;
+  --space-14: 56px;
+  --section-y-sm: 80px;
+  --section-y: 128px;
+  --radius-md: 6px;
+  --radius-lg: 8px;
+  --radius-xl: 12px;
+  --radius-2xl: 16px;
+  --radius-full: 9999px;
+  --container-max: clamp(72rem, 86vw, 110rem);
+  --rail-width: 80px;
+  --bp-sm: 640px;
+  --bp-md: 768px;
+  --bp-card: 860px;
+  --bp-lg: 1024px;
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+}
+.billboard { font-family: var(--font-sans); font-size: 144px; line-height: 1; font-weight: 800; letter-spacing: -0.025em; }
+.hero-name { font-family: var(--font-sans); font-size: 72px; line-height: 72px; font-weight: 600; letter-spacing: -0.025em; }
+.section-title { font-family: var(--font-sans); font-size: 60px; line-height: 60px; font-weight: 700; letter-spacing: -0.025em; }
+.contact-email { font-family: var(--font-sans); font-size: 60px; line-height: 60px; font-weight: 800; letter-spacing: -0.025em; }
+.page-title { font-family: var(--font-sans); font-size: 36px; line-height: 40px; font-weight: 700; letter-spacing: -0.025em; }
+.metric-number { font-family: var(--font-sans); font-size: 30px; line-height: 36px; font-weight: 700; letter-spacing: -0.025em; }
+.card-title { font-family: var(--font-sans); font-size: 24px; line-height: 32px; font-weight: 600; letter-spacing: -0.025em; }
+.stat-number { font-family: var(--font-sans); font-size: 24px; line-height: 32px; font-weight: 700; letter-spacing: -0.025em; }
+.role-line { font-family: var(--font-sans); font-size: 24px; line-height: 32px; font-weight: 600; }
+.panel-title { font-family: var(--font-sans); font-size: 20px; line-height: 28px; font-weight: 700; letter-spacing: -0.025em; }
+.lead { font-family: var(--font-sans); font-size: 20px; line-height: 28px; font-weight: 400; }
+.lead-paper { font-family: var(--font-sans); font-size: 18px; line-height: 29.25px; font-weight: 400; }
+.body { font-family: var(--font-sans); font-size: 16px; line-height: 24px; font-weight: 400; }
+.nav { font-family: var(--font-sans); font-size: 16px; line-height: 24px; font-weight: 600; }
+.small { font-family: var(--font-sans); font-size: 14px; line-height: 20px; font-weight: 400; }
+.eyebrow { font-family: var(--font-sans); font-size: 14px; line-height: 20px; font-weight: 600; letter-spacing: 0.025em; }
+.caption { font-family: var(--font-sans); font-size: 12px; line-height: 16px; font-weight: 400; }

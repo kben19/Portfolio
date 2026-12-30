@@ -1,0 +1,14 @@
+<!-- @dsCard group="Data" height=260 -->
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"></head>
+<body class="bg-[#16263f]" style="margin:0">
+<div id="root" class="p-6" style="max-width:520px"></div>
+<script>
+const e = React.createElement, K = window.KBPortfolio;
+ReactDOM.createRoot(document.getElementById("root")).render(e(K.DonutChart, { data: [
+  { label: "Chrome", percent: 77, color: "#10b981" }, { label: "Safari", percent: 10, color: "#0ea5e9" },
+  { label: "Microsoft Edge", percent: 8, color: "#94a3b8" }, { label: "Firefox", percent: 4, color: "#fb7185" }] }));
+</script>
+</body>
+</html>

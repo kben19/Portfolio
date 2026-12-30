@@ -1,0 +1,14 @@
+<!-- @dsCard group="Navigation" height=140 width=1000 subtitle="Home, then the sticky version on /project" -->
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"></head>
+<body class="bg-white" style="margin:0">
+<div id="root"></div>
+<script>
+const e = React.createElement, K = window.KBPortfolio;
+ReactDOM.createRoot(document.getElementById("root")).render(e("div", { className: "flex flex-col gap-6" },
+  e(K.Header, { links: [["#about", "About"], ["#work", "Work"], ["#freelance", "Project"], ["#contact", "Contact"]].map(([href, label]) => ({ href, label })) }),
+  e(K.Header, { sticky: true, links: [["/", "Home"], ["/#about", "About"], ["/#work", "Work"], ["/#freelance", "Project"], ["/#contact", "Contact"]].map(([href, label]) => ({ href, label })) })));
+</script>
+</body>
+</html>
