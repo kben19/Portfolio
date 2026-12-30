@@ -1,87 +1,86 @@
-import Image from "next/image";
 import Link from "next/link";
+import { ArrowRight } from "lucide-react";
+
+type WorkStat = {
+    value: string;
+    label: string;
+};
 
 type WorkCardProps = {
     href: string;
-    title: string;
-    titleLogo: React.ReactNode;
-    subtitle?: React.ReactNode;
-    bgClass: string;
-    icon?: React.ReactNode;
-    spriteSrc?: string;
+    title: string;          // employer name(s), read out with the link
+    logo: React.ReactNode;
+    period: string;         // e.g. "Now", "Before"
+    summary: string;
+    linkLabel: string;
+    stats?: WorkStat[];
+    featured?: boolean;     // dark panel with large copy — for the current employer
 };
 
 export default function WorkCard({
     href,
     title,
-    titleLogo,
-    subtitle,
-    bgClass,
-    icon,
-    spriteSrc
+    logo,
+    period,
+    summary,
+    linkLabel,
+    stats = [],
+    featured = false,
 }: WorkCardProps) {
     return (
-        <div
+        <article
             className={[
-                "group relative block overflow-hidden",
-                bgClass,
+                "group relative flex flex-col justify-between gap-12 px-6 pb-8 pt-10",
+                featured
+                    // Left padding lines the copy up with .container-max (see globals.css)
+                    ? "min-h-[27.5rem] bg-slate-900 text-white lg:min-h-[35rem] lg:pl-[max(1.5rem,calc(50vw-clamp(36rem,43vw,55rem)+1.5rem))] lg:pr-16"
+                    : "min-h-[25rem] bg-emerald-100 text-gray-900 lg:px-10",
             ].join(" ")}
         >
-            {/* Background sprite (optional) */}
-            {spriteSrc && (
-                <Image
-                    src={spriteSrc}
-                    alt=""
-                    fill
-                    className="pointer-events-none object-cover opacity-40 transition duration-700 group-hover:scale-105"
-                />
-            )}
-
-            {/* Content */}
-            <div className="relative z-10 flex h-[20rem] items-center justify-center p-8 md:h-[26rem] lg:h-[36rem]">
-                <div className="text-center">
-                    {/* ===== ICON ===== */}
-                    <div className="mb-4 gap-2 flex items-center justify-center transition-transform duration-300 ease-out group-hover:scale-[1.15]">
-                        {icon && (
-                            <div className="relative h-10 w-10"> {/* ≈ size=40 */}
-                                {icon}
-                            </div>
-                        )}
-                        {titleLogo && (
-                            <div className="relative">
-                                {titleLogo}
-                            </div>
-                        )}
-                    </div>
-
-                    {subtitle && (
-                        <p className="mt-2 text-gray-700/80 transition-transform duration-300 ease-out group-hover:translate-y-1.5">{subtitle}</p>
-                    )}
+            {/* ===== LOGO + PERIOD ===== */}
+            <div className="flex items-start justify-between gap-4">
+                <div className="origin-top-left transition-transform duration-300 ease-out group-hover:scale-105 motion-reduce:transform-none motion-reduce:transition-none">
+                    {logo}
                 </div>
+                <p className={`font-semibold ${featured ? "text-slate-400" : "text-emerald-700"}`}>{period}</p>
             </div>
-            {/* === Reveal bar (full width) === */}
-            <Link
-                href={href}
-                aria-label={`${title} — View project`}
-                className="
-                    absolute inset-x-0 bottom-0
-                    z-20                               /* bring it above inner content */
-                    flex items-center justify-center
-                    h-[15%] min-h-[44px]
-                    bg-slate-900 text-white
-                    text-xl font-bold tracking-wide
-                    opacity-0 translate-y-full pointer-events-none
-                    transition-all duration-300 ease-out
-                    group-hover:opacity-80 group-hover:translate-y-0 group-hover:pointer-events-auto
 
-                    hover:text-white hover:bg-slate-900/95
-                    hover:[text-shadow:0_0_10px_rgba(255,255,255,0.35)]
-                    hover:brightness-110
-                    focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400/60
-                "
-            >
-                View Project
-            </Link>
-        </div>
+            <div className="flex flex-col items-start gap-6">
+                <p
+                    className={
+                        featured
+                            ? "max-w-[25em] text-[1.375rem] font-medium leading-[1.4] tracking-[-0.01em] lg:text-3xl lg:leading-[1.4]"
+                            : "max-w-prose leading-relaxed text-gray-700"
+                    }
+                >
+                    {summary}
+                </p>
+
+                {stats.length > 0 && (
+                    <dl className="grid w-full grid-cols-2 gap-6">
+                        {stats.map((s) => (
+                            <div key={s.label} className="flex flex-col-reverse justify-end gap-1">
+                                <dt className="text-sm text-gray-600">{s.label}</dt>
+                                <dd className="text-4xl font-bold tracking-tight">{s.value}</dd>
+                            </div>
+                        ))}
+                    </dl>
+                )}
+
+                {/* The ::after covers the panel, so the whole card is clickable */}
+                <Link
+                    href={href}
+                    aria-label={`${linkLabel}: ${title}`}
+                    className={`inline-flex min-h-[44px] items-center gap-2.5 text-lg font-semibold after:absolute after:inset-0 focus-visible:outline-none focus-visible:after:ring-4 focus-visible:after:ring-inset ${featured ? "focus-visible:after:ring-emerald-400" : "focus-visible:after:ring-emerald-700"}`}
+                >
+                    {linkLabel}
+                    <ArrowRight
+                        size={20}
+                        aria-hidden="true"
+                        className="transition-transform duration-300 ease-out group-hover:translate-x-1.5 motion-reduce:transform-none motion-reduce:transition-none"
+                    />
+                </Link>
+            </div>
+        </article>
     );
 }

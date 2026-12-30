@@ -1,1 +1,1 @@
-Marks owned by Tokopedia and ByteDance. Use them only to name the employer. On the site the logos sit 40px high beside a 40px mascot. The Tokopedia file is scaled down to 1200px wide from the 4267px original.
+Marks owned by Grab, Tokopedia and ByteDance. Use them only to name the employer. On the site they are stacked at equal width, 280px on desktop. The mascot is no longer used. Grab's mark is the `SiGrab` icon, not a file.

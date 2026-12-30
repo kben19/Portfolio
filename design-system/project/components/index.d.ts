@@ -19,11 +19,12 @@ export interface TextTypeProps extends HTMLAttributes<HTMLElement> {
 export interface WorkCardProps {
   href: string;
   title: string;
-  titleLogo: ReactNode;
-  subtitle?: ReactNode;
-  bgClass: string;
-  icon?: ReactNode;
-  spriteSrc?: string;
+  logo: ReactNode;
+  period: string;
+  summary: string;
+  linkLabel: string;
+  stats?: { value: string; label: string }[];
+  featured?: boolean;
 }
 export interface ProjectImage { src: string; alt: string; width: number; height: number }
 export interface Project {

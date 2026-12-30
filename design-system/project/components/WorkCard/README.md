@@ -1,6 +1,8 @@
-A tall tinted panel for one employer, with a link bar that slides up on hover.
+A full-bleed panel for one period of work: logo and period on top; sentence, figures and link at the bottom.
 
-Pass `href`, `title`, `titleLogo`, `subtitle` and `bgClass` (`bg-emerald-100`, `bg-sky-100`); `icon` is optional.
+Pass `href`, `title`, `logo`, `period`, `summary` and `linkLabel`; `stats` is optional.
 
-- `subtitle` is one quoted sentence.
-- The bar only appears on hover. On a phone it takes a tap on the panel to find it, and keyboard focus lands on it unseen.
+- `featured` is the dark panel with large copy. Use it once, for the current employer.
+- `summary` is one plain sentence in the first person, without quotation marks.
+- The whole panel is the link. Its label and arrow are always visible; hover only nudges the arrow and grows the logo.
+- Logos keep their own brand colour. Grab's comes from Simple Icons (`SiGrab`) in `#00B14F`.

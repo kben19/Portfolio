@@ -1,7 +1,7 @@
 # DESIGN.md — Kelvin Benzali Portfolio
 
 Design and front-end architecture specification for **kelvinbenzali.com**, the personal
-portfolio of Kelvin Benzali (Senior Software Engineer, Tokopedia / ByteDance).
+portfolio of Kelvin Benzali (Senior Software Engineer at Grab; before that Tokopedia / ByteDance).
 
 This document covers architecture and points to the design system. Checked against the live
 site on 30 December 2026: production and this repository render the same markup and styles.
@@ -125,7 +125,7 @@ Components live flat in `components/*.tsx`.
 | `TrafficLineChart.tsx` | **Client** | Visitors and page views by day, hover tooltip. |
 | `DonutChart.tsx` | **Client** | Devices and browsers; ring and legend hover together. |
 | `StatBarRow.tsx` | Used in client | Countries, OS, referrers; gradient fill shows the share. |
-| `WorkCard.tsx` | Server | Tinted full-width panel with a reveal bar on hover. |
+| `WorkCard.tsx` | Server | Full-bleed employer panel, clickable as a whole; `featured` is the dark one for the current employer. |
 | `LuminNovel.tsx` | **Client** | Freelance showcase: copy plus a rotating storefront mock-up. |
 | `Contact.tsx` (`ContactSection`) | Server | "Say hi." heading, slate panel, portrait. |
 | `ProjectTimelineCard.tsx` | Server | White project card: metrics, bullets, grouped tech tags, images. |
@@ -148,11 +148,8 @@ The hero, Work heading, footer and `/project` timeline rail are written inline i
 
 ## 6. Known issues on the live site
 
-1. `public/Tokopedia_Logo.png` is 16 MB and is served as is (`images.unoptimized: true`).
-2. The contact email breaks mid-word ("gmail.co / m") at a 1440px window.
-3. The "View Project" link on Work panels shows only on hover: hidden from phones until tapped, and
-   unseen when focused by keyboard.
-4. `MetricCard.tsx` uses `text-m`, which is not a Tailwind class; labels fall back to 16px.
-5. Small-text contrast is below 4.5:1 in the footer, the Lumin Novel eyebrow, the `/project` intro
+1. The contact email breaks mid-word ("gmail.co / m") at a 1440px window.
+2. `MetricCard.tsx` uses `text-m`, which is not a Tailwind class; labels fall back to 16px.
+3. Small-text contrast is below 4.5:1 in the footer, the Lumin Novel eyebrow, the `/project` intro
    and the dashboard's faint captions.
-6. The typewriter, live dot and slideshow ignore `prefers-reduced-motion`.
+4. The typewriter, live dot and slideshow ignore `prefers-reduced-motion`.

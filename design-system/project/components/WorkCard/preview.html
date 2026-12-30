@@ -1,9 +1,9 @@
-<!-- @dsCard group="Cards" height=576 width=1100 subtitle="Hover for the View Project bar" -->
+<!-- @dsCard group="Cards" height=560 width=1440 subtitle="Featured, then standard" -->
 <!doctype html>
 <html lang="en">
 <head><meta charset="utf-8"></head>
 <body class="bg-white" style="margin:0">
-<div id="root" class="grid grid-cols-2"></div>
+<div id="root" class="grid lg:grid-cols-[1.6fr_1fr]"></div>
 <script>
 const e = React.createElement, K = window.KBPortfolio;
 ReactDOM.createRoot(document.getElementById("root")).render(e(React.Fragment, null, K.workCards.map((c) => e(K.WorkCard, { key: c.title, ...c }))));

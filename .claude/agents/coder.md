@@ -58,7 +58,7 @@ abstraction, or animation the task doesn't need.
 - **Type:** one typeface, contrast via size/weight. `tracking-tight` on large headings; billboard
   dividers use fluid `text-[14vw] sm:text-[12vw] md:text-[10vw] font-extrabold`.
 - **Motion:** `transition duration-300`, position/scale/reveal only — no bounce/spring/elastic,
-  no ambient loops. Reuse the three hover patterns (color-to-emerald, scale-up, reveal-bar).
+  no ambient loops. Reuse the three hover patterns (color-to-emerald, scale-up, arrow-nudge).
 - **Borders/shadows:** hairline structural borders, sparse shadows. Don't add colored accent
   borders or glows. Blur is used once, behind the sticky header.
 - **Content voice:** first person, sentence case, specific numbers over superlatives, no

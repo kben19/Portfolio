@@ -28,7 +28,7 @@ const COMPONENTS = [
 /* ---------- images: public/ files, downscaled and embedded ---------- */
 const IMAGES = {
   "/me-hero.jpeg": 1100, "/contact-photo.jpeg": 1000,
-  "/Tokopedia_Logo.png": 380, "/ByteDance_Logo.png": 440, "/Tokopedia_Mascot.png": 80,
+  "/Tokopedia_Logo.png": 560, "/ByteDance_Logo.png": 560,
   "/luminnovel/Logo.png": 52, "/luminnovel/cover-sana.png": 340, "/luminnovel/cover-5cm.png": 340,
   "/luminnovel/cover-browsing.png": 340, "/luminnovel/cover-7thloop3.png": 340,
   "/luminnovel/cover-7thloop6.png": 340, "/luminnovel/cover-eightysix.webp": 340,

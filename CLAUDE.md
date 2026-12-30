@@ -1,6 +1,6 @@
 # CLAUDE.md — Agent Protocol
 
-Personal portfolio site for **Kelvin Benzali** (Senior Software Engineer, Tokopedia / ByteDance).
+Personal portfolio site for **Kelvin Benzali** (Senior Software Engineer at Grab; before that Tokopedia / ByteDance).
 Single-person personal brand, one product surface: the site itself. Live at `www.kelvinbenzali.com`.
 
 ## Stack

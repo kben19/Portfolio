@@ -56,10 +56,10 @@ Four shipped pairs fall short of 4.5:1 for small text: `gray-400` on `gray-50` (
 
 ## Motion
 
-- Hover transitions take 300ms. Three moves cover the site: colour shifts to emerald, icons and logos grow (1.1, 1.15), and the "View Project" bar slides up.
+- Hover transitions take 300ms. Three moves cover the site: colour shifts to emerald, icons and logos grow (1.1, 1.05), and link arrows slide 6px right.
 - The hero line types itself once, 20ms a character. The slideshow changes every 4 seconds and pauses on hover.
 - The site does not yet respond to the reduced-motion setting. New motion should.
-- Never put content or a link behind hover alone. The "View Project" bar does this today: on a phone nothing shows it is there until the panel is tapped.
+- Never put content or a link behind hover alone.
 
 ## Imagery and icons
 
@@ -67,7 +67,7 @@ Four shipped pairs fall short of 4.5:1 for small text: `gray-400` on `gray-50` (
 - Project visuals are diagrams on a cream ground, or product screenshots, in a 16px frame. Click opens them full size.
 - Interface icons are [Lucide](https://lucide.dev), 16px in tabs, 13 to 14px inline. Brand marks come from Simple Icons at 22px in `gray-400`.
 - There is no logo. The name in `hero-name` is the identity. The KB monogram is for the browser tab.
-- Tokopedia, ByteDance and Lumin Novel marks belong to those companies. Use them only to name the employer or project.
+- Grab, Tokopedia, ByteDance and Lumin Novel marks belong to those companies. Use them only to name the employer or project.
 
 ## Building with it
 
