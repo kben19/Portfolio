@@ -1,14 +1,16 @@
 # DESIGN.md — Kelvin Benzali Portfolio
 
 Design and front-end architecture specification for **kelvinbenzali.com**, the personal
-portfolio of Kelvin Benzali (Senior Software Engineer, Tokopedia / ByteDance).
+portfolio of Kelvin Benzali (Senior Software Engineer at Grab; before that Tokopedia / ByteDance).
 
-This document describes the site **as built** in this repository, and cross-references
-[`./design-system`](design-system/) — the Claude Design handover — as the canonical design
-intent. Where the shipped code drifts from that intent, it is flagged with **⚠ Drift**.
+This document covers architecture and points to the design system. Checked against the live
+site on 30 December 2026: production and this repository render the same markup and styles.
 
-> `./design-system` is a **handover artifact, not shipped code.** Its tokens and UI kit are
-> the source of truth for *intent*; the Tailwind classes in `components/` are the *implementation*.
+> Visual rules live in [`design-system/project/README.md`](../design-system/project/README.md)
+> (brand book) and [`tokens.json`](../design-system/project/tokens.json) (values with usage notes).
+> Browse them with live previews at https://claude.ai/artifact/8ktuAxC9hPGJaXeUAAwZ3m (private).
+> The app never imports from `design-system/`. When the two disagree, the shipped code wins:
+> update the design system.
 
 ---
 
@@ -18,17 +20,17 @@ A one-person personal brand with a deliberately small surface:
 
 | Route | Type | Purpose |
 | --- | --- | --- |
-| `/` | Public, async RSC | Hero → About (+ live analytics) → Work → Contact → Footer |
-| `/project` | Public, async RSC | Vertical timeline of major projects (2019–2025) |
+| `/` | Public, async RSC | Hero → About (+ live analytics) → Work → Lumin Novel (freelance) → Contact → Footer |
+| `/project` | Public, async RSC | Vertical timeline of major projects (2019–2026) |
 | `/login` | Client | Supabase email/password + Google/GitHub OAuth — **bare, unbranded** |
 | `/private` | RSC (guarded) | Authenticated landing; redirects to `/login` if signed out |
 | `/auth/callback`, `/auth/signout`, `/api/session` | Route handlers | OAuth exchange, signout, session-cookie priming |
 
 **Voice:** first person, understated, competence-first. Kelvin states what he *did* and what it
 *achieved* — backed by specific numbers ("~20% infrastructure cost", "40–50% faster regression
-tests"), never superlatives. Sentence case everywhere; the only all-caps is the 12px
-`uppercase tracking-wider` date chip on timeline cards. No decorative emoji (country-flag emoji in
-the analytics Countries tab are functional, derived from ISO codes). The footer is an
+tests"), never superlatives. Sentence case for copy, title case for project titles, metric labels
+and status pills, uppercase only for the eyebrow line and date chips. No emoji; country flags in
+the dashboard are images from flagcdn.com. The footer is an
 engineer-to-engineer colophon crediting the actual build tools.
 
 ---
@@ -54,13 +56,16 @@ Server-first. The two content pages are `async` server components that `await in
 
 | Client component | Why it's a client |
 | --- | --- |
-| `components/MiniDashboard.tsx` | Tab state (`useState`), `useMemo` totals |
+| `components/DashboardPanel.tsx` | Tab state (`useState`), `useMemo` totals |
+| `components/DonutChart.tsx`, `components/TrafficLineChart.tsx` | Hover state |
+| `components/LuminNovel.tsx` | Self-advancing screens, pause on hover |
+| `components/ProjectImageGallery.tsx` | Lightbox state, Escape key |
 | `components/TextType.tsx` | GSAP, `useEffect`, `IntersectionObserver` |
 | `components/InitSession.tsx` | `useEffect` fetch to prime the session cookie |
 | `app/login/page.tsx` | Form state + Supabase browser client |
 
 **Rule:** keep client components leaf-level and small. Data fetching stays in server components;
-pass plain serializable props down to client leaves (see `AboutSection` → `MiniDashboardTabs`).
+pass plain serializable props down to client leaves (see `AboutSection` → `DashboardPanel`).
 
 ### 2.3 Data & analytics flow
 
@@ -70,9 +75,9 @@ request → middleware.ts (sets httpOnly `sid` cookie, injects x-session-id head
              → reads headers (country, UA, referrer, IP), hashes IP (sha256),
                detects OS/browser, filters bots + non-navigations + localhost,
                inserts a row into Supabase `traffic_events`
-        → AboutSection runs 9 Supabase RPCs in Promise.all
-             (page views, unique visitors, by country/device/browser/os/referrer)
-        → MiniDashboardTabs renders metric cards + ranked bar lists
+        → AboutSection runs 10 Supabase RPCs in Promise.all
+             (page views, unique visitors, by country/device/browser/os/referrer, daily traffic)
+        → DashboardPanel renders metric cards, a line chart, donuts and ranked bars
 ```
 
 - `utils/supabase/` provides three client factories: `server.ts` (RSC, cookie-read-only),
@@ -90,139 +95,60 @@ elements and are **intentionally excluded from the design system** — they carr
 
 ---
 
-## 3. Visual design system
+## 3. Visual design
 
-Palette is **stock Tailwind** (gray / slate / emerald / sky / rose) leaned on hard via
-scale/weight contrast rather than a bespoke palette. Full token definitions live in
-[`design-system/project/tokens/`](design-system/project/tokens/).
+Read the [brand book](../design-system/project/README.md). The points most often missed:
 
-### 3.1 Color
-
-| Role | Value | Usage in code |
-| --- | --- | --- |
-| **Accent (the real one)** | emerald `#10b981` / `#34d399` | employer highlight in hero, social-link + footer hover, project "Impact" line, "good" delta chip |
-| Page base | white `#ffffff` | body background |
-| Text primary / secondary / muted / faint | gray `900 / 700 / 500 / 400` | body copy hierarchy |
-| Dark panel | slate-800 `#1e293b` | Contact left panel |
-| Deep navy (bespoke, one-off) | `#0f1b2a` | About/dashboard section background only |
-| Footer bar | gray-50 with top border | footer |
-| Work card tint A | emerald-100 `#d1fae5` | Tokopedia card |
-| Work card tint B | sky-100 `#e0f2fe` | ByteDance card |
-| Rose | `#fb7185` (rose-400) | bolded impact words inside the About paragraph only |
-| Bad delta | rose-100 / rose-700 | negative metric chip |
-
-**⚠ Drift — the accent color.** `tailwind.config.js` declares `brand: { DEFAULT: "#0ea5e9", dark: "#0284c7" }`
-(sky-blue) and `globals.css` sets `--bg` / `--fg` custom vars — **none are actually used by any
-component.** Emerald is the true accent. Do not treat `brand` as the accent; prefer emerald utilities.
-
-**⚠ Drift — blue on the project page.** `app/project/page.tsx` uses `blue-500` / `blue-600`
-(timeline node hover) and `blue-100` (tech badge background), which are **not** part of the emerald
-system documented in the handover. Treat these as inconsistencies to reconcile toward emerald/slate,
-not as an intended secondary accent.
-
-### 3.2 Typography
-
-- **One typeface**, Plus Jakarta Sans. No serif, no mono anywhere.
-- Weights: 400/500/600/700, plus `font-extrabold` (800) on the billboard section dividers.
-- Scale is used for **contrast, not subtlety**:
-  - Hero `h1` → `text-4xl … lg:text-7xl` (72px).
-  - Section billboard dividers ("Work.", "Say hi.") → fluid `text-[14vw] sm:text-[12vw] md:text-[10vw]` (150px+).
-  - About `h2` → up to `lg:text-6xl`.
-  - Body → `text-base`; About paragraph steps to `lg:text-xl`.
-  - Micro-labels / badges → `text-xs` (12px).
-- `tracking-tight` (−0.02em) on every large heading. `leading-tight` on the hero, `leading-relaxed` on prose.
-
-### 3.3 Spacing & layout
-
-- Section rhythm: `py-20` → `md:py-32` (5–8rem). Airy, made to be read, not scanned.
-- **Fluid container** `.container-max` (in `globals.css`): `clamp(72rem, 86vw, 110rem)` with `px-6` —
-  widens on large monitors up to ~1760px rather than snapping at a fixed breakpoint.
-- **Full-bleed breakouts:** the Work grid and Contact section deliberately span edge-to-edge; everything else respects `.container-max`.
-- The `/project` page uses its own narrower `max-w-6xl` main with a sticky year rail.
-
-### 3.4 Radii, borders, shadows
-
-- **Two radii cover everything:** `rounded-2xl` (16px, cards/photos/buttons) and `rounded-full` (pills, dots, bar tracks). No 4–8px radii.
-- **Borders are hairline, structural, never a colored accent** — `border` (gray-200) on hero photo + Button; translucent `border-slate-500/15` on frosted timeline cards.
-- **Shadows are sparse** — `hover:shadow` on Button; the timeline card is the one "designed" shadow (`shadow-lg` + black-tinted `--tw-shadow-color` + `backdrop-blur` frosted glass). No neumorphism, no colored glows (except the tiny white text-shadow on the WorkCard reveal bar).
-
-### 3.5 Motion & interaction
-
-- **Subtle, purposeful, never ambient.** Hero typewriter (`TextType`, GSAP-timed). Everything else uses `transition duration-300` position/scale deltas — no bounce, spring, or elastic easing.
-- **Three consistent hover patterns:**
-  1. Color shift toward emerald (`text-gray-400 → text-emerald-400`).
-  2. Scale-up (social icons ~1.1×, WorkCard icon/logo 1.15×).
-  3. Reveal (WorkCard "View Project" bar slides up from `translate-y-full`).
-- **Press/active states are not styled** in source — keep them minimal if added.
-- **Two card languages:** light WorkCard panels have *no* border/shadow (color block only); dark timeline/dashboard cards use translucent fills + hairline slate border (+ blur on timeline). Never a white card with a colored left border — that motif does not exist here.
-- **Blur/transparency used exactly twice:** the frosted timeline card, and the dashboard's `bg-white/5–/15` panels on the dark About section. Not a generic "trendy glass" effect.
-
-### 3.6 Backgrounds & imagery
-
-- Flat color fields — **no gradients, no textures/patterns.**
-- Two full-bleed photographs (hero desk photo untouched; Contact portrait boosted `brightness-110 contrast-110 saturate-110`). One inline SVG illustration (sandbox diagram). Warm, natural, no filters/B&W/grain.
-- Employer logos (Tokopedia, ByteDance) are content assets in the Work section, not brand marks.
-
-### 3.7 Iconography
-
-- **UI glyphs → Lucide** (`lucide-react`), consistently `h-4 w-4` (16px) or `h-3 w-3` in tech pills, tinted via `currentColor`.
-- **Brand/wordmark glyphs → Simple Icons** (`react-icons/si`, plus a few `/fa`, `/bi`) — GitHub, LinkedIn, Medium, X, Instagram, Supabase, and the browser/OS/referrer marks in the dashboard.
-- `utils/lib/icon.tsx` maps tech-stack strings → glyphs (`getTechIcon`); `MiniDashboard.tsx` holds the browser/OS/referrer icon maps.
-- **No icon font, no PNG icon sprites, no hand-drawn icons.** Functional country-flag emoji only.
-
-### 3.8 Brand mark
-
-**There is no logo.** Identity is the "Kelvin Benzali" wordmark in the hero. The only graphic
-identifier is the favicon: a "KB" monogram (white on black→navy diagonal gradient). Use it as a
-tab icon only — never promote it to an in-page logo lockup.
+- **Emerald is the only accent.** `emerald-500` for large figures, dots and punctuation;
+  `emerald-700` for small text on light grounds. The `brand` sky-blue in `tailwind.config.js` and
+  `--bg` / `--fg` in `globals.css` are declared but unused.
+- **Radii:** `rounded-2xl` cards, photos, frames; `rounded-xl` tiles inside a card; `rounded-lg`
+  dashboard bars; `rounded-md` tech tags; `rounded-full` chips and dots. Full-width blocks are square.
+- **Grounds:** white, `#0f1b2a` (About), `#faf7f2` (Lumin Novel only), `#f3f3f3` (`/project`),
+  `slate-800` (contact panel).
+- **`font-extrabold` renders at 700**, because `app/layout.tsx` loads weights 400 to 700.
+- **Header:** centred, 16px semibold. Scrolls away on `/`; `sticky` on `/project`.
 
 ---
 
 ## 4. Component inventory
 
-Real components live in `components/*.tsx` (flat, not foldered). The design-system handover
-decomposes these into a foldered primitive library (`core/`, `navigation/`, `cards/`, `data/`) —
-that structure is **reference**, the flat files are what ships.
+Components live flat in `components/*.tsx`.
 
 | Component | Kind | Notes |
 | --- | --- | --- |
-| `Header.tsx` | Server | Right-aligned nav links, no logo, **not sticky** (scrolls away). Props: `links[]`. |
-| `SocialLink.tsx` (`SocialLinks`) | Server | Gray→emerald icon row, scale-110 hover, opens in new tab. |
-| `WorkCard.tsx` | Server | Full-bleed tinted panel, centered logo/icon, hover reveal-bar linking to the project. Props: `href, title, titleLogo, subtitle, bgClass, icon, spriteSrc`. |
-| `About.tsx` (`AboutSection`) | **Async server** | Deep-navy section; fetches 9 Supabase RPCs; renders prose + `MiniDashboardTabs`. |
-| `MiniDashboard.tsx` (`MiniDashboardTabs`) | **Client** | Tabbed analytics widget (Visitors/Countries/Devices/Browsers/OS/Referrers) with `MetricCard` + `BarRow` sub-components. |
-| `Contact.tsx` (`ContactSection`) | Server | "Say hi." billboard, slate-800 panel with mailto + socials, boosted portrait. |
-| `TextType.tsx` | **Client** | Reusable GSAP typewriter; hero uses `loop={false}`. |
-| `Button.tsx` | Server | The one button treatment: `rounded-2xl border px-4 py-2 hover:shadow`. Currently unused on the public pages. |
-| `InitSession.tsx` | **Client** | Fires a `/api/session` fetch on mount to prime the session cookie. |
+| `Header.tsx` | Server | Centred links, no logo. Props: `links[]`, `sticky`. Hides the `/` link below 640px. |
+| `SocialLink.tsx` (`SocialLinks`) | Server | Gray to emerald icon row, `scale-110` on hover, opens in a new tab. |
+| `About.tsx` (`AboutSection`) | **Async server** | Navy section; fetches 10 Supabase RPCs; prose plus `DashboardPanel`. |
+| `DashboardPanel.tsx` | **Client** | Six tabs: Visitors, Countries, Devices, Browsers, OS, Referrers. |
+| `MetricCard.tsx` | Used in client | Stat tile with a coloured delta. |
+| `TrafficLineChart.tsx` | **Client** | Visitors and page views by day, hover tooltip. |
+| `DonutChart.tsx` | **Client** | Devices and browsers; ring and legend hover together. |
+| `StatBarRow.tsx` | Used in client | Countries, OS, referrers; gradient fill shows the share. |
+| `WorkCard.tsx` | Server | Full-bleed employer panel, clickable as a whole; `featured` is the dark one for the current employer. |
+| `LuminNovel.tsx` | **Client** | Freelance showcase: copy plus a rotating storefront mock-up. |
+| `Contact.tsx` (`ContactSection`) | Server | "Say hi." heading, slate panel, portrait. |
+| `ProjectTimelineCard.tsx` | Server | White project card: metrics, bullets, grouped tech tags, images. |
+| `ProjectImageGallery.tsx` | **Client** | Card images with a full-screen lightbox. |
+| `TextType.tsx` | **Client** | GSAP typewriter; the hero uses `loop={false}`. |
+| `Button.tsx` | Server | Outlined button. Not used on public pages. |
+| `InitSession.tsx` | **Client** | Primes the session cookie through `/api/session`. |
 
-`app/project/page.tsx` additionally defines local `BranchCard` / `YearHeader` components inline
-(frosted timeline cards + date chip) — the handover models these as a standalone `ProjectTimelineCard`.
+The hero, Work heading, footer and `/project` timeline rail are written inline in their pages.
 
 ---
 
 ## 5. Assets
 
-- `public/` — shipped assets: hero/contact photos, employer logos, project media (`public/projects/`), favicons, `manifest.json`.
-- `design-system/project/assets/` — the handover's copy of the same photography/illustrations plus the KB monogram and unused LuminNovel cover art (not in the product).
+- `public/`: shipped assets. Hero and contact photos, employer logos, `projects/`, `luminnovel/`,
+  favicons, `manifest.json`.
+- `design-system/`: reference only. See its [README](../design-system/README.md) for how to rebuild it.
 
 ---
 
-## 6. Handover → code mapping (quick reference)
+## 6. Known issues on the live site
 
-| Handover artifact | Maps to |
-| --- | --- |
-| `tokens/colors.css` | `tailwind.config.js` + inline Tailwind color utilities |
-| `tokens/typography.css` | `next/font/google` Plus Jakarta Sans + `text-*` utilities |
-| `tokens/spacing.css` | Tailwind spacing utilities + `.container-max` in `globals.css` |
-| `components/core/*`, `cards/*`, `data/*` | flat `components/*.tsx` (decomposed for reference) |
-| `ui_kits/portfolio/*` | static recreation of `/` and `/project` — not imported |
-| `guidelines/*.card.html` | specimen cards documenting the rules in §3 |
-
-### Known drift to reconcile
-1. `brand` sky-blue color + `--bg`/`--fg` CSS vars are declared but **never used**; emerald is the accent.
-2. `app/project/page.tsx` uses `blue-*` (nodes, tech badges) instead of the emerald/slate system.
-3. Components are flat in code vs foldered in the handover — cosmetic, not a bug.
-
-When in doubt on visual questions, follow the handover tokens/guidelines and steer new code
-**toward** emerald/slate consistency, not toward the existing blue drift.
+1. `MetricCard.tsx` uses `text-m`, which is not a Tailwind class; labels fall back to 16px.
+2. Small-text contrast is below 4.5:1 in the footer, the Lumin Novel eyebrow, the `/project` intro
+   and the dashboard's faint captions.
+3. The typewriter, live dot and slideshow ignore `prefers-reduced-motion`.

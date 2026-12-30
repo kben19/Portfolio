@@ -1,0 +1,1 @@
+Marks owned by Grab, Tokopedia and ByteDance. Use them only to name the employer. On the site they are stacked at equal width, 280px on desktop. The mascot is no longer used. Grab's mark is the `SiGrab` icon, not a file.

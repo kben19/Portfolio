@@ -1,0 +1,12 @@
+<!-- @dsCard group="Cards" height=510 width=560 subtitle="Click an image for the lightbox" -->
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"></head>
+<body class="bg-white" style="margin:0">
+<div id="root" class="bg-white p-8" style="width:464px"></div>
+<script>
+const e = React.createElement, K = window.KBPortfolio;
+ReactDOM.createRoot(document.getElementById("root")).render(e(K.ProjectImageGallery, { images: K.sample.projects.flatMap((p) => p.images) }));
+</script>
+</body>
+</html>

@@ -2,7 +2,8 @@ import Link from "next/link";
 import Header from "../../components/Header";
 import ProjectTimelineCard, { Project } from "../../components/ProjectTimelineCard";
 import SocialLinks from "../../components/SocialLink";
-import { SiGithub, SiLinkedin, SiMedium } from "react-icons/si";
+import { SiGithub, SiLinkedin } from "react-icons/si";
+import { FaMedium } from "react-icons/fa6";
 import { insertEvent } from "../../utils/lib/event";
 
 const projects: Project[] = [
@@ -226,7 +227,7 @@ export default async function ProjectPage() {
                             {
                                 url: "https://medium.com/@kevinesia",
                                 label: "Medium",
-                                icon: <SiMedium size={22}/>,
+                                icon: <FaMedium size={28}/>,
                             },
                         ]} />
                     </div>

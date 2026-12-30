@@ -1,0 +1,18 @@
+<!-- @dsCard group="Sections" height=725 width=1440 -->
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"></head>
+<body class="bg-white" style="margin:0">
+<div id="root"></div>
+<script>
+const e = React.createElement, K = window.KBPortfolio;
+const still = matchMedia("(prefers-reduced-motion: reduce)");
+// The slideshow pauses while hovered; hold it there when less motion is asked for.
+const settle = () => document.querySelector("#freelance .shadow-\\[0_24px_60px_rgba\\(28\\,25\\,23\\,0\\.22\\)\\]")
+  ?.dispatchEvent(new MouseEvent(still.matches ? "mouseover" : "mouseout", { bubbles: true }));
+still.addEventListener("change", settle);
+if (still.matches) setTimeout(settle, 60);
+ReactDOM.createRoot(document.getElementById("root")).render(e(K.LuminNovel));
+</script>
+</body>
+</html>

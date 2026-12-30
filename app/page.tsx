@@ -6,7 +6,8 @@ import WorkCard from "../components/WorkCard";
 import Contact from "../components/Contact";
 import tokopediaLogo from "../public/Tokopedia_Logo.png";
 import bytedanceLogo from "../public/ByteDance_Logo.png";
-import { SiGithub, SiLinkedin, SiMedium } from "react-icons/si";
+import { SiGithub, SiGrab, SiLinkedin } from "react-icons/si";
+import { FaMedium } from "react-icons/fa6";
 import AboutSection from "../components/About";
 import { insertEvent } from "../utils/lib/event";
 import TextType from '../components/TextType';
@@ -30,7 +31,12 @@ export default async function HomePage() {
         <div className="space-y-6">
           <p className="text-sm sm:text-lg md:text-xl lg:text-2xl font-semibold text-gray-700">
             Senior Software Engineer |{" "}
-            <span className="text-emerald-500">Tokopedia</span>
+            <SiGrab
+                role="img"
+                aria-label="Grab"
+                viewBox="0 7.37 24 9.27"    // trims the icon's empty top and bottom
+                className="ml-[0.15em] inline-block aspect-[24/9.27] h-[1.15em] w-auto align-baseline text-[#00B14F]"
+            />
           </p>
 
           <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-semibold leading-tight tracking-tight">
@@ -39,7 +45,7 @@ export default async function HomePage() {
 
           <div className="text-gray-600">
               <TextType
-                  text={["Building one of biggest Indonesia e-commerce industry for over 7 years.\n\nSpecializing in scalable microservices serving millions of users."]}
+                  text={["Building the Grab driver app and solving problems for the drivers who rely on it every day to earn a living.\n\nOver 7 years of scalable microservices serving millions of users."]}
                   typingSpeed={20}
                   showCursor={true}
                   cursorCharacter="|"
@@ -62,7 +68,7 @@ export default async function HomePage() {
                 {
                     url: "https://medium.com/@kevinesia",
                     label: "Medium",
-                    icon: <SiMedium size={22}/>,
+                    icon: <FaMedium size={28}/>,
                 },
             ]} />
           </div>
@@ -85,61 +91,57 @@ export default async function HomePage() {
 
       {/* === Work Section === */}
       <section id="work" aria-label="Work" className="py-20 md:py-32 w-full">
-        {/* Big heading like the reference */}
+        {/* Big heading, resting just above the panels */}
         <div className="relative container-max">
-          <h2 className="font-extrabold tracking-tight relative top-12 z-20 text-[14vw] sm:text-[12vw] md:text-[10vw]">
+          <h2 className="font-extrabold tracking-tight relative top-[0.22em] z-20 text-[14vw] sm:text-[12vw] md:text-[10vw]">
             Work<span className="text-black">.</span>
           </h2>
         </div>
 
-        {/* Full-bleed two-column grid */}
-        <div className="relative grid md:grid-cols-2">
+        {/* Full-bleed panels: current employer first and larger */}
+        <div className="relative grid lg:grid-cols-[1.6fr_1fr]">
           <WorkCard
-              href="/project#tokopedia"
-              title="Tokopedia"
-              titleLogo={
-                  <Image
-                      src={tokopediaLogo}
-                      alt="Tokopedia Logo"
-                      width={190}           // max width for desktop
-                      height={40}
-                      priority              // above-the-fold → preload for faster LCP
-                      placeholder="blur"    // automatic blur from the import
-                      className="object-contain"
+              featured
+              href="/project"
+              title="Grab"
+              period="Now"
+              logo={
+                  <SiGrab
+                      role="img"
+                      aria-label="Grab"
+                      viewBox="0 7.37 24 9.27"    // trims the icon's empty top and bottom
+                      className="aspect-[24/9.27] h-auto w-[240px] text-[#00B14F] lg:w-[300px]"
                   />
               }
-              subtitle={
-                  <>"As a <strong>Senior Software Engineer</strong>, I worked with Tokopedia’s <strong>Digital</strong> Team to deliver impactful digital products that drive business growth."</>
-              }
-              bgClass="bg-emerald-100"        // light green
-              icon={
-                  <Image
-                      src="/Tokopedia_Mascot.png"
-                      alt="Tokopedia Mascot"
-                      fill
-                      className="object-contain"
-                      sizes="40px"
-                  />
-              }
+              summary="As a Senior Software Engineer in Grab’s Fulfillment team, I develop the Grab driver app and solve the everyday problems drivers face on the road."
+              linkLabel="View project"
           />
           <WorkCard
-              href="/project#bytedance"
-              title="ByteDance"
-              titleLogo={
-                  <Image
-                      src={bytedanceLogo}
-                      alt="ByteDance Logo"
-                      width={220}
-                      height={40}
-                      priority              // above-the-fold → preload for faster LCP
-                      placeholder="blur"    // automatic blur from the import
-                      className="object-contain"
-                  />
+              href="/project"
+              title="Tokopedia and ByteDance"
+              period="Before"
+              logo={
+                  <div className="flex flex-col items-start gap-5">
+                      <Image
+                          src={tokopediaLogo}
+                          alt="Tokopedia"
+                          placeholder="blur"
+                          className="h-auto w-[230px] lg:w-[215px] xl:w-[280px]"
+                      />
+                      <Image
+                          src={bytedanceLogo}
+                          alt="ByteDance"
+                          placeholder="blur"
+                          className="h-auto w-[230px] lg:w-[215px] xl:w-[280px]"
+                      />
+                  </div>
               }
-              subtitle={
-                  <>"Early on at <strong>ByteDance</strong>, I led the migration of Tokopedia’s core services to the ByteDance Cloud platform, strengthening reliability and scalability."</>
-              }
-              bgClass="bg-sky-100"
+              summary="As a Senior Software Engineer at Tokopedia, I built products for its Digital team, then led the migration of its core services to ByteDance Cloud, strengthening reliability and scalability."
+              stats={[
+                  { value: "300M+", label: "daily trail logs processed" },
+                  { value: "99%", label: "uptime during flash sales" },
+              ]}
+              linkLabel="View projects"
           />
         </div>
       </section>
@@ -184,7 +186,7 @@ export default async function HomePage() {
                 {
                     url: "https://medium.com/@kevinesia",
                     label: "Medium",
-                    icon: <SiMedium size={22}/>,
+                    icon: <FaMedium size={28}/>,
                 },
             ]} />
           </div>

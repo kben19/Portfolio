@@ -1,0 +1,15 @@
+<!-- @dsCard group="Data" height=190 subtitle="Countries, referrers, operating systems" -->
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"></head>
+<body class="bg-[#16263f]" style="margin:0">
+<div id="root" class="flex flex-col gap-2 p-6" style="max-width:520px"></div>
+<script>
+const e = React.createElement, K = window.KBPortfolio;
+ReactDOM.createRoot(document.getElementById("root")).render(e(React.Fragment, null,
+  e(K.StatBarRow, { code: "US", label: "United States", percent: 32, gradientFrom: "#059669", gradientTo: "#22d3ee" }),
+  e(K.StatBarRow, { label: "google.com", icon: "G", percent: 82, gradientFrom: "#0284c7", gradientTo: "#38bdf8" }),
+  e(K.StatBarRow, { label: "windows", icon: "W", percent: 40, gradientFrom: "#475569", gradientTo: "#94a3b8" })));
+</script>
+</body>
+</html>
