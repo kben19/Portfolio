@@ -30,7 +30,12 @@ export default async function HomePage() {
         <div className="space-y-6">
           <p className="text-sm sm:text-lg md:text-xl lg:text-2xl font-semibold text-gray-700">
             Senior Software Engineer |{" "}
-            <span className="text-emerald-500">Grab</span>
+            <SiGrab
+                role="img"
+                aria-label="Grab"
+                viewBox="0 7.37 24 9.27"    // trims the icon's empty top and bottom
+                className="ml-[0.15em] inline-block aspect-[24/9.27] h-[1.15em] w-auto align-baseline text-[#00B14F]"
+            />
           </p>
 
           <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-semibold leading-tight tracking-tight">
@@ -39,7 +44,7 @@ export default async function HomePage() {
 
           <div className="text-gray-600">
               <TextType
-                  text={["Building the Grab driver app and solving problems for the drivers who rely on it every day.\n\nOver 7 years of scalable microservices serving millions of users."]}
+                  text={["Building the Grab driver app and solving problems for the drivers who rely on it every day to earn a living.\n\nOver 7 years of scalable microservices serving millions of users."]}
                   typingSpeed={20}
                   showCursor={true}
                   cursorCharacter="|"

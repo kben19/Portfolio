@@ -3,7 +3,7 @@ This is the design language of kelvinbenzali.com, taken from the code that runs 
 ## The look in five rules
 
 1. **Flat blocks of colour, stacked.** Each home page section is one solid ground: `page`, `navy-about`, `page`, `paper`, `page`. Alternate a coloured section with a white one. No textures, no gradient backgrounds.
-2. **One accent.** `accent` marks what matters most in a block: an employer name, the result figures, the active tab, the full stop after a title. Everything around it stays neutral, and no second colour competes with it.
+2. **One accent.** `accent` marks what matters most in a block: the result figures, the active tab, the full stop after a title. Everything around it stays neutral, and no second colour competes with it.
 3. **One typeface, big jumps in size.** Plus Jakarta Sans throughout. A section opens at 60px or larger and drops straight to 16 to 20px copy.
 4. **Numbers carry the proof.** Lead with a figure and a plain label ("80%", "Fewer False-Positive Alerts"), never an adjective.
 5. **Still by default.** Things move when hovered or first seen. Only the live dot and the Lumin Novel slideshow run on their own.

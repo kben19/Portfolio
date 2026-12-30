@@ -32,14 +32,14 @@ export function Hero() {
     <section aria-label="Hero" className="container-max grid items-center gap-10 pb-16 pt-6 md:grid-cols-2 md:gap-12">
       <div className="space-y-6">
         <p className="text-sm sm:text-lg md:text-xl lg:text-2xl font-semibold text-gray-700">
-          Senior Software Engineer | <span className="text-emerald-500">Grab</span>
+          Senior Software Engineer | <SiGrab role="img" aria-label="Grab" viewBox="0 7.37 24 9.27" className="ml-[0.15em] inline-block aspect-[24/9.27] h-[1.15em] w-auto align-baseline text-[#00B14F]" />
         </p>
         <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-semibold leading-tight tracking-tight">
           Kelvin Benzali
         </h1>
         <div className="text-gray-600">
           <TextType
-            text={["Building the Grab driver app and solving problems for the drivers who rely on it every day.\n\nOver 7 years of scalable microservices serving millions of users."]}
+            text={["Building the Grab driver app and solving problems for the drivers who rely on it every day to earn a living.\n\nOver 7 years of scalable microservices serving millions of users."]}
             typingSpeed={20}
             showCursor={true}
             cursorCharacter="|"

@@ -629,6 +629,9 @@ video {
 .ml-1 {
   margin-left: 0.25rem;
 }
+.ml-\[0\.15em\] {
+  margin-left: 0.15em;
+}
 .mt-0\.5 {
   margin-top: 0.125rem;
 }
@@ -739,6 +742,9 @@ video {
 }
 .h-8 {
   height: 2rem;
+}
+.h-\[1\.15em\] {
+  height: 1.15em;
 }
 .h-\[11px\] {
   height: 11px;
@@ -1752,6 +1758,9 @@ video {
 }
 .text-center {
   text-align: center;
+}
+.align-baseline {
+  vertical-align: baseline;
 }
 .text-2xl {
   font-size: 1.5rem;
