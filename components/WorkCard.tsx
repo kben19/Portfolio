@@ -45,11 +45,12 @@ export default function WorkCard({
                 <p className={`font-semibold ${featured ? "text-slate-400" : "text-emerald-700"}`}>{period}</p>
             </div>
 
-            <div className="flex flex-col items-start gap-6">
+            <div className={`flex flex-col items-start gap-6 ${featured ? "flex-1" : ""}`}>
                 <p
                     className={
                         featured
-                            ? "max-w-[25em] text-[1.375rem] font-medium leading-[1.4] tracking-[-0.01em] lg:text-3xl lg:leading-[1.4]"
+                            // my-auto centres the copy between the logo and the link
+                            ? "my-auto max-w-[25em] text-[1.375rem] font-medium leading-[1.4] tracking-[-0.01em] lg:text-3xl lg:leading-[1.4]"
                             : "max-w-prose leading-relaxed text-gray-700"
                     }
                 >

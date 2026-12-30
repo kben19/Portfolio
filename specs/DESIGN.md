@@ -148,8 +148,7 @@ The hero, Work heading, footer and `/project` timeline rail are written inline i
 
 ## 6. Known issues on the live site
 
-1. The contact email breaks mid-word ("gmail.co / m") at a 1440px window.
-2. `MetricCard.tsx` uses `text-m`, which is not a Tailwind class; labels fall back to 16px.
-3. Small-text contrast is below 4.5:1 in the footer, the Lumin Novel eyebrow, the `/project` intro
+1. `MetricCard.tsx` uses `text-m`, which is not a Tailwind class; labels fall back to 16px.
+2. Small-text contrast is below 4.5:1 in the footer, the Lumin Novel eyebrow, the `/project` intro
    and the dashboard's faint captions.
-4. The typewriter, live dot and slideshow ignore `prefers-reduced-motion`.
+3. The typewriter, live dot and slideshow ignore `prefers-reduced-motion`.

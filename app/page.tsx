@@ -6,7 +6,8 @@ import WorkCard from "../components/WorkCard";
 import Contact from "../components/Contact";
 import tokopediaLogo from "../public/Tokopedia_Logo.png";
 import bytedanceLogo from "../public/ByteDance_Logo.png";
-import { SiGithub, SiGrab, SiLinkedin, SiMedium } from "react-icons/si";
+import { SiGithub, SiGrab, SiLinkedin } from "react-icons/si";
+import { FaMedium } from "react-icons/fa6";
 import AboutSection from "../components/About";
 import { insertEvent } from "../utils/lib/event";
 import TextType from '../components/TextType';
@@ -67,7 +68,7 @@ export default async function HomePage() {
                 {
                     url: "https://medium.com/@kevinesia",
                     label: "Medium",
-                    icon: <SiMedium size={22}/>,
+                    icon: <FaMedium size={28}/>,
                 },
             ]} />
           </div>
@@ -185,7 +186,7 @@ export default async function HomePage() {
                 {
                     url: "https://medium.com/@kevinesia",
                     label: "Medium",
-                    icon: <SiMedium size={22}/>,
+                    icon: <FaMedium size={28}/>,
                 },
             ]} />
           </div>
