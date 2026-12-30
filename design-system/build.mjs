@@ -29,9 +29,9 @@ const COMPONENTS = [
 const IMAGES = {
   "/me-hero.jpeg": 1100, "/contact-photo.jpeg": 1000,
   "/Tokopedia_Logo.png": 560, "/ByteDance_Logo.png": 560,
-  "/luminnovel/Logo.png": 52, "/luminnovel/cover-sana.png": 340, "/luminnovel/cover-5cm.png": 340,
-  "/luminnovel/cover-browsing.png": 340, "/luminnovel/cover-7thloop3.png": 340,
-  "/luminnovel/cover-7thloop6.png": 340, "/luminnovel/cover-eightysix.webp": 340,
+  "/luminnovel/Logo.png": 52, "/luminnovel/cover-sana.webp": 340, "/luminnovel/cover-5cm.webp": 340,
+  "/luminnovel/cover-browsing.webp": 340, "/luminnovel/cover-7thloop3.webp": 340,
+  "/luminnovel/cover-7thloop6.webp": 340, "/luminnovel/cover-eightysix.webp": 340,
   "/projects/cloud_migration.png": 800, "/projects/enterprise_sanbox_tools.png": 800,
 };
 const images = {};

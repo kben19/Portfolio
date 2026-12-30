@@ -42,18 +42,18 @@ const STOCK_STYLES: Record<StockStatus, { dot: string; text: string }> = {
 };
 
 const LN_PRODUCTS: LNProduct[] = [
-  { img: "/luminnovel/cover-sana.png", title: "#SANAtion Doujinshi — Hiten", tag: "Doujinshi", stock: "In Stock", price: "Rp 160.000", sold: "1 sold" },
-  { img: "/luminnovel/cover-5cm.png", title: "5 Centimeters per Second: one more side", tag: "Light Novel", stock: "Preorder", price: "Rp 280.000", sold: "8 sold" },
-  { img: "/luminnovel/cover-browsing.png", title: "5TH BROWSING — Kantoku Illustration Book", tag: "Doujinshi", stock: "In Stock", price: "Rp 200.000", sold: "1 sold" },
-  { img: "/luminnovel/cover-7thloop3.png", title: "7th Time Loop — Light Novel Vol. 3", tag: "Light Novel", stock: "Preorder", price: "Rp 310.000", sold: "12 sold" },
-  { img: "/luminnovel/cover-7thloop6.png", title: "7th Time Loop — Light Novel Vol. 6", tag: "Light Novel", stock: "In Stock", price: "Rp 300.000", sold: "8 sold" },
+  { img: "/luminnovel/cover-sana.webp", title: "#SANAtion Doujinshi — Hiten", tag: "Doujinshi", stock: "In Stock", price: "Rp 160.000", sold: "1 sold" },
+  { img: "/luminnovel/cover-5cm.webp", title: "5 Centimeters per Second: one more side", tag: "Light Novel", stock: "Preorder", price: "Rp 280.000", sold: "8 sold" },
+  { img: "/luminnovel/cover-browsing.webp", title: "5TH BROWSING — Kantoku Illustration Book", tag: "Doujinshi", stock: "In Stock", price: "Rp 200.000", sold: "1 sold" },
+  { img: "/luminnovel/cover-7thloop3.webp", title: "7th Time Loop — Light Novel Vol. 3", tag: "Light Novel", stock: "Preorder", price: "Rp 310.000", sold: "12 sold" },
+  { img: "/luminnovel/cover-7thloop6.webp", title: "7th Time Loop — Light Novel Vol. 6", tag: "Light Novel", stock: "In Stock", price: "Rp 300.000", sold: "8 sold" },
 ];
 
 const LN_SERIES: LNSeriesItem[] = [
-  { img: "/luminnovel/cover-7thloop6.png", title: "7th Time Loop", badge: "Light Novel", volumes: "6 volumes" },
-  { img: "/luminnovel/cover-5cm.png", title: "5 Centimeters per Second", badge: "Light Novel", volumes: "1 volume" },
-  { img: "/luminnovel/cover-sana.png", title: "#SANAtion — Hiten", badge: "Doujinshi", volumes: "1 volume" },
-  { img: "/luminnovel/cover-browsing.png", title: "5th Browsing — Kantoku", badge: "Doujinshi", volumes: "1 volume" },
+  { img: "/luminnovel/cover-7thloop6.webp", title: "7th Time Loop", badge: "Light Novel", volumes: "6 volumes" },
+  { img: "/luminnovel/cover-5cm.webp", title: "5 Centimeters per Second", badge: "Light Novel", volumes: "1 volume" },
+  { img: "/luminnovel/cover-sana.webp", title: "#SANAtion — Hiten", badge: "Doujinshi", volumes: "1 volume" },
+  { img: "/luminnovel/cover-browsing.webp", title: "5th Browsing — Kantoku", badge: "Doujinshi", volumes: "1 volume" },
   { img: "/luminnovel/cover-eightysix.webp", title: "86—EIGHTY-SIX", badge: "Light Novel", volumes: "9 volumes" },
 ];
 
